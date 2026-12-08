@@ -554,23 +554,82 @@ p + p {
 .bg-navy h2 {
   color: var(--white);
 }
-.quote {
-  padding-left: 28px;
-  border-left: 3px solid var(--palm);
+/* Client logos: two identical tracks scroll left; when the first has moved
+   its full width (plus one gap) the second sits exactly where it started. */
+.logo-band {
+  padding: 56px 0;
 }
-.quote blockquote {
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  line-height: 1.45;
-  font-weight: 500;
-  color: var(--white);
+.logo-marquee {
+  --logo-gap: 72px;
+  display: flex;
+  gap: var(--logo-gap);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
-.quote footer {
-  margin-top: 20px;
-  font-size: 0.9375rem;
-  color: #9fb0c8;
+.logo-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--logo-gap);
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: logo-scroll 40s linear infinite;
 }
-.quote footer strong {
-  color: var(--white);
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+.logo-track img {
+  display: block;
+  width: auto;
+  height: 72px;
+  max-width: 170px;
+  object-fit: contain;
+  /* Muted by default so the strip reads as one quiet band; full color on hover. */
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.logo-track img:hover {
+  filter: none;
+  opacity: 1;
+}
+/* Seals saved without transparency: crop their white corners. */
+.logo-track .logo-round {
+  border-radius: 50%;
+}
+/* Wordmark with lots of built-in padding: give it more room. */
+.logo-track .logo-tall {
+  height: 100px;
+  max-width: 160px;
+}
+@keyframes logo-scroll {
+  to { transform: translateX(calc(-100% - var(--logo-gap))); }
+}
+@media (max-width: 640px) {
+  .logo-marquee { --logo-gap: 48px; }
+  .logo-track img { height: 56px; max-width: 130px; }
+  .logo-track .logo-tall { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    justify-content: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-track {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 32px;
+    animation: none;
+  }
+  .logo-track[aria-hidden] {
+    display: none;
+  }
 }
 
 /* Contact */

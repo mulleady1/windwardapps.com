@@ -84,7 +84,6 @@
   <div class="container">
     <div class="section-header">
       <h2>How a project runs</h2>
-      <p>Short, visible, and in your hands early.</p>
     </div>
     <ol class="steps">
       <li class="step">
@@ -116,23 +115,26 @@
         </div>
       </li>
     </ol>
-    <p class="stack-line">Built on mainstream, well-supported technology: Python, TypeScript, React, .NET, native iOS and Android, AWS. Nothing proprietary you can't take with you.</p>
+    <p class="stack-line">Built on mainstream, well-supported technology: Python, htmx, Postgres, Node/Bun, React, AWS, Azure, DigitalOcean. Nothing proprietary you can't take with you.</p>
   </div>
 </section>
 
-<section class="section bg-navy">
-  <div class="container">
-    <h2>From clients</h2>
-    <div class="grid grid-2">
-      <div class="quote">
-        <blockquote>Windward Apps built us a web platform that automated several areas of our internal workflows, saving us countless person-hours per week.</blockquote>
-        <footer><strong>Daniel Everson</strong>, CEO, UnSocially</footer>
-      </div>
-      <div class="quote">
-        <blockquote>Thank you for creating MarkupAndChat! Immensely helpful for design reviews!</blockquote>
-        <footer>MarkupAndChat user</footer>
-      </div>
-    </div>
+<section class="logo-band bg-navy" aria-label="Clients we've built for">
+  <div class="logo-marquee">
+    <ul class="logo-track">
+      {% partialdef client-logos inline %}
+      <li><img src="{% static 'app/images/client-logos/00-hdc.png' %}" width="200" height="42" alt="Hawaiʻi Data Collaborative" loading="lazy"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/01-state.webp' %}" width="300" height="300" alt="State of Hawaii" loading="lazy"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/02-state-dlnr-cwrm.webp' %}" width="100" height="100" alt="Hawaii Commission on Water Resource Management" loading="lazy"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/03-state-doh.jpg' %}" width="96" height="95" alt="Hawaii State Department of Health" loading="lazy"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/04-cch.png' %}" width="73" height="72" alt="City and County of Honolulu" loading="lazy"></li>
+      <li><img class="logo-tall" src="{% static 'app/images/client-logos/05-treehouse.avif' %}" width="304" height="204" alt="TreeHouse Coworking" loading="lazy"></li>
+      <li><img src="{% static 'app/images/client-logos/06-shinerite.png' %}" width="191" height="67" alt="ShineRite" loading="lazy"></li>
+      {% endpartialdef %}
+    </ul>
+    <ul class="logo-track" aria-hidden="true">
+      {% partial client-logos %}
+    </ul>
   </div>
 </section>
 
