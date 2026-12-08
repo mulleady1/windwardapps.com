@@ -15,8 +15,26 @@
   <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#eaf4fb" d="M0,96 C240,160 480,40 720,88 C960,136 1200,40 1440,96 L1440,180 L0,180 Z"/>
     <path fill="#dcebf7" fill-opacity="0.9" d="M0,128 C240,180 480,80 720,120 C960,160 1200,80 1440,130 L1440,180 L0,180 Z"/>
-    <path fill="#ffffff" d="M0,156 C240,190 480,120 720,150 C960,180 1200,120 1440,158 L1440,180 L0,180 Z"/>
+    <path fill="#172e53" d="M0,156 C240,190 480,120 720,150 C960,180 1200,120 1440,158 L1440,180 L0,180 Z"/>
   </svg>
+</section>
+
+<section class="logo-band bg-navy" aria-label="Clients we've built for">
+  <div class="logo-marquee">
+    <ul class="logo-track">
+      {% partialdef client-logos inline %}
+      <li><img src="{% static 'app/images/client-logos/01-hdc.png' %}" width="200" height="42" alt="Hawaiʻi Data Collaborative"></li>
+      <li><img src="{% static 'app/images/client-logos/02-ulupono.png' %}" width="250" height="70" alt="Ulupono Initiative"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/03-state-dlnr-cwrm.webp' %}" width="100" height="100" alt="Hawaii Commission on Water Resource Management"></li>
+      <li><img class="logo-round" src="{% static 'app/images/client-logos/04-state-doh.jpg' %}" width="96" height="95" alt="Hawaii State Department of Health"></li>
+      <li><img class="logo-tall" src="{% static 'app/images/client-logos/05-treehouse.avif' %}" width="304" height="204" alt="TreeHouse Coworking"></li>
+      <li><img src="{% static 'app/images/client-logos/06-shinerite.png' %}" width="191" height="67" alt="ShineRite"></li>
+      {% endpartialdef %}
+    </ul>
+    <ul class="logo-track" aria-hidden="true">
+      {% partial client-logos %}
+    </ul>
+  </div>
 </section>
 
 <section class="section">
@@ -116,24 +134,6 @@
       </li>
     </ol>
     <p class="stack-line">Built on mainstream, well-supported technology: Python, htmx, Postgres, Node/Bun, React, AWS, Azure, DigitalOcean. Nothing proprietary you can't take with you.</p>
-  </div>
-</section>
-
-<section class="logo-band bg-navy" aria-label="Clients we've built for">
-  <div class="logo-marquee">
-    <ul class="logo-track">
-      {% partialdef client-logos inline %}
-      <li><img src="{% static 'app/images/client-logos/01-hdc.png' %}" width="200" height="42" alt="Hawaiʻi Data Collaborative" loading="lazy"></li>
-      <li><img src="{% static 'app/images/client-logos/02-ulupono.png' %}" width="250" height="70" alt="Ulupono Initiative" loading="lazy"></li>
-      <li><img class="logo-round" src="{% static 'app/images/client-logos/03-state-dlnr-cwrm.webp' %}" width="100" height="100" alt="Hawaii Commission on Water Resource Management" loading="lazy"></li>
-      <li><img class="logo-round" src="{% static 'app/images/client-logos/04-state-doh.jpg' %}" width="96" height="95" alt="Hawaii State Department of Health" loading="lazy"></li>
-      <li><img class="logo-tall" src="{% static 'app/images/client-logos/05-treehouse.avif' %}" width="304" height="204" alt="TreeHouse Coworking" loading="lazy"></li>
-      <li><img src="{% static 'app/images/client-logos/06-shinerite.png' %}" width="191" height="67" alt="ShineRite" loading="lazy"></li>
-      {% endpartialdef %}
-    </ul>
-    <ul class="logo-track" aria-hidden="true">
-      {% partial client-logos %}
-    </ul>
   </div>
 </section>
 
