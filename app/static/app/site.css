@@ -937,6 +937,15 @@ form .field-message {
 .endnote .btn {
   margin-top: 24px;
 }
+.endnote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.endnote-actions .btn {
+  margin-top: 0;
+}
 
 /* News */
 .news-grid {
