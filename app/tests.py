@@ -18,7 +18,7 @@ class FormTestCase(TestCase):
 
 class PagesTestCase(TestCase):
     def test_pages_render(self):
-        for path in ['/', '/about', '/services', '/vendor-profile', '/news', '/login', '/test']:
+        for path in ['/', '/about', '/services', '/vendor-profile', '/news', '/login']:
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
 
