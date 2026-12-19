@@ -19,6 +19,7 @@ repo root, which is loaded if present).
 """
 
 import os
+import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -131,6 +132,21 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = env('STATIC_ROOT', str(BASE_DIR / 'static'))
+
+# In production, collectstatic writes each file under a name that includes a hash
+# of its contents (site.3f9a1c2b.css) and {% static %} links to that name, so a
+# browser can never pair new HTML with a stale cached stylesheet or script. The
+# plain-named copies are written too, so old links keep working.
+# Debug mode and the test runner have no collected files, so they use plain names.
+TESTING = sys.argv[1:2] == ['test']
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'
+        if DEBUG or TESTING
+        else 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage',
+    },
+}
 
 # --- Logging ----------------------------------------------------------------
 # Everything goes to stderr. Under systemd that lands in the journal:

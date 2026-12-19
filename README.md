@@ -76,3 +76,11 @@ Gunicorn runs under systemd as `windwardapps.com.service`; nginx proxies to
 it on port 9100 and serves `/static`, `/media`, `/iwredss` and `/.well-known`
 from the app directory directly. Application logs go to stderr, so read them
 with `journalctl -u windwardapps.com`.
+
+In production `collectstatic` also writes every static file under a name that
+includes a hash of its contents (`site.3f9a1c2b.css`), and `{% static %}` links
+to that name, so browsers never pair new pages with a stale cached stylesheet
+or script. Always reference local assets through `{% static %}`. Don't run
+`collectstatic --clear` on the server: the static directory there also holds
+hand-placed folders (`hdc-sankey` and others) that are not in this repo, and
+older hashed files are still linked from emails already sent.
