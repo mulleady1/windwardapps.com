@@ -6,7 +6,42 @@
   {% include "app/_wind.html" %}
   <div class="container">
     <h1>Enterprise-scale systems in months, <span class="nowrap">not years<span class="dot">.</span></span></h1>
-    <p class="lead">We build custom systems for government agencies and businesses, with senior engineers directing AI agents.</p>
+    <p class="lead">
+      <span class="lead-line">We build custom solutions for <span class="typed" data-phrases="government.|private sector.|nonprofits.|Hawaiʻi, since 2018.">government, private sector and nonprofits. Serving Hawaiʻi since 2018.</span></span>
+    </p>
+    <script>
+      // Type each phrase, hold, backspace, move to the next. The sentence in the markup
+      // is what screen readers, reduced-motion visitors and no-JS visitors get. This runs
+      // right after the paragraph so that sentence is swapped out before it is painted.
+      (function () {
+        var el = document.querySelector('.typed');
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var phrases = el.getAttribute('data-phrases').split('|');
+        // Screen readers keep the full sentence instead of a stream of letters. Hidden
+        // with inline styles so a browser holding an older site.css never shows it.
+        var sr = document.createElement('span');
+        sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+        sr.textContent = el.textContent;
+        el.parentNode.insertBefore(sr, el);
+        el.setAttribute('aria-hidden', 'true');
+        el.classList.add('is-typing');
+        el.textContent = '';
+        var i = 0, n = 0, deleting = false;
+        function tick() {
+          var phrase = phrases[i];
+          n += deleting ? -1 : 1;
+          el.textContent = phrase.slice(0, n);
+          var delay = deleting ? 35 : 50;
+          var holding = !deleting && n === phrase.length;
+          if (holding) { deleting = true; delay = 1800; }
+          else if (deleting && n === 0) { deleting = false; i = (i + 1) % phrases.length; delay = 400; }
+          // Caret is solid while letters are moving and blinks while a phrase is held.
+          el.classList.toggle('is-idle', holding);
+          setTimeout(tick, delay);
+        }
+        setTimeout(tick, 500);
+      })();
+    </script>
     <div class="hero-actions">
       <a href="#contact" class="btn btn-primary">Start a project</a>
       <a href="/services" class="btn btn-secondary">What we build</a>
@@ -40,10 +75,10 @@
 <section class="section">
   <div class="container">
     <div class="statement">
-      <h2>The game has changed.</h2>
+      <h2>Same craft, new speed.</h2>
       <div class="prose">
-        <p>Custom software used to mean long stretches of planning, design and architecture before a line of code, then months of building, testing and rework. AI compresses all of it, with experienced engineers making the calls.</p>
-        <p>Systems that once needed a large team and a multi-year roadmap now ship in months. The cost drops with them, and we pass the difference on to you.</p>
+        <p>We started in 2018, building custom software the way everyone did: long stretches of planning, design and architecture before a line of code, then months/years of building, testing and rework. We know what a good system takes because we built them by hand for years.</p>
+        <p>We moved to agent-driven development early. Our engineers have spent the last couple of years directing AI agents that write, test and refactor the code, and reviewing everything before it ships. Systems that once needed a large team and a multi-year roadmap now ship in months. The cost drops with them, and we pass the difference on to you.</p>
       </div>
     </div>
     <div class="points">

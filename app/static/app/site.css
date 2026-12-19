@@ -386,6 +386,30 @@ p + p {
   max-width: 600px;
   margin-top: 24px;
 }
+/* Typed phrase in the hero lead (script in index.html). */
+.lead-line {
+  display: block;
+}
+.typed {
+  font-weight: 600;
+  color: var(--ink);
+}
+.typed.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--palm);
+}
+.typed.is-idle::after {
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1225,6 +1249,9 @@ form .field-message {
   }
   .hero-actions .btn {
     width: 100%;
+  }
+  .typed.is-typing {
+    display: block;
   }
   .grid-3,
   .grid-2,
